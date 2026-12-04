@@ -69,10 +69,10 @@ let Avatar = {
     } else {
       data = char.getData('id,name,sName')
     }
-    // 加强版角色展示原角色名；取图（bg/face）与存档仍使用 char.name
-    if (char.displayName !== char.name) {
-      data.name = char.displayName
-      data.sName = char.displayName
+    // 加强版角色展示原角色名，原版本标注（旧版）；取图（bg/face）与存档仍使用 char.name
+    if (char.titleName !== char.name) {
+      data.name = char.titleName
+      data.sName = char.titleName
     }
 
     let width = 600

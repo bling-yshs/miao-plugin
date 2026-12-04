@@ -18,7 +18,7 @@ const detailKey = 'title,allegiance,birth,astro,desc,cncv,jpcv,costume,baseAttr,
 
 class Character extends Base {
   // 含加强数据的角色id
-  static enhancedCharIds = [1212, 1205, 1005, 1006, 1004, 1102, 1217, 1310, 1306, 1307]
+  static enhancedCharIds = CharId.enhancedCharIds
   // 默认获取的数据
   static _dataKey = 'id,name,abbr,title,star,elem,allegiance,weapon,birthday,astro,cncv,jpcv,desc,talentCons'
 
@@ -105,6 +105,14 @@ class Character extends Base {
     }
     let baseChar = Character.get(baseId, this.game)
     return baseChar?.name || this.name
+  }
+
+  // 标题用角色名：存在加强版本的原版角色标注（旧版），用于渲染图标题
+  get titleName () {
+    if (this.isSr && CharId.isSrEnhancedBase(this.id)) {
+      return `${this.name}（旧版）`
+    }
+    return this.displayName
   }
 
   // 展示用缩写：加强版本沿用原角色缩写

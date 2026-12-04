@@ -282,7 +282,7 @@ async function renderCharRankList({ e, uids, char, mode, groupId }) {
     if (titleName[char.name]) {
       title = `${e.isSr ? '*' : '#'}${titleName[char.name]}${modeTitleMap[mode]}排行`
     } else {
-      title = `${e.isSr ? '*' : '#'}${char.displayName}${modeTitleMap[mode]}排行`
+      title = `${e.isSr ? '*' : '#'}${char.titleName}${modeTitleMap[mode]}排行`
     }
     list = lodash.sortBy(list, mode === 'dmg' ? '_dmg' : '_mark').reverse()
   } else {
