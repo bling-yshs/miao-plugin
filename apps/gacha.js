@@ -22,7 +22,7 @@ app.reg({
   },
   stat: {
     name: '抽卡统计',
-    fn: Gacha.stat,
+    fn: Gacha.detail,
     rule: /^#*(星铁)?喵喵(全部|抽卡|抽奖|角色|武器|光锥|常驻|集录|up|版本)+池?统计$/,
     yzRule: /^#*(星铁)?(全部|抽卡|抽奖|角色|武器|光锥|常驻|集录|up|版本)+池?统计$/,
     yzCheck: () => Cfg.get('gachaStat', false)
