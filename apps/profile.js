@@ -113,12 +113,6 @@ app.reg({
     yzCheck: () => Cfg.get('profileStat', false)
   },
 
-  talentStat: {
-    name: '天赋统计',
-    fn: ProfileStat.stat,
-    rule: /^#*(我的)?(今日|今天|明日|明天|周.*)?([五四54]星)?(技能|天赋)+(汇总|统计|列表)?[ |0-9]*$/
-  },
-
   characterFilter: {
     name: '角色筛选列表',
     fn: CharacterList.render,

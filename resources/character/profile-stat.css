@@ -358,20 +358,6 @@
   font-size: 12px;
   margin-right: -60px;
 }
-.cont .td-material {
-  padding-left: 5px;
-  text-align: left !important;
-}
-.cont .td-weekly.today,
-.cont .td-material.today {
-  background: rgba(255, 212, 132, 0.35);
-  color: #6f4b00;
-}
-.cont .td-weekly.not-today,
-.cont .td-material.not-today {
-  opacity: 0.7;
-  background: rgba(50, 50, 50, 0.2);
-}
 .cont-notice {
   background: rgba(0, 0, 0, 0.7);
   font-size: 13px;

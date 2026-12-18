@@ -54,13 +54,8 @@
         {{if isSr}}
         <div class="td-talent">T</div>
         {{/if}}
-        {{if mode === 'talent'}}
-        <div class="td">周本</div>
-        <div class="td">天赋书</div>
-        {{else}}
         <div class="td-weapon">{{isSr?'光锥':'武器'}}</div>
         <div class="td-artis">{{isSr?'遗器':'圣遗物'}}</div>
-        {{/if}}
       </div>
       {{each avatars avatar idx}}
       {{set talent = avatar.talent}}
@@ -102,23 +97,6 @@
         </div>
         {{/if}}
         {{/each}}
-        {{if mode === 'talent'}}
-        {{set m = avatar.materials || {} }}
-        {{set w = {'周一/周四':1,'周二/周五':2, '周三/周六':3}[m.talent?.num] }}
-        {{set isToday = (week === 6) || (week % 3 + 1 === w)}}
-        <div class="td td-weekly {{isToday?'today':'not-today'}}">
-          <div class="item-icon">
-            <span class="img" style="background-image:url({{_res_path}}{{m.weekly?.icon}})"></span>
-          </div>
-        </div>
-        <div class="td {{isToday?'today':'not-today'}} td-material">
-          <div class="item-icon">
-            <span class="img" style="background-image:url({{_res_path}}{{m.talent?.icon}})"></span>
-          </div>
-          {{m.talent?.label || '-'}} (周{{['1/4','2/5','3/6'][w-1] || '-'}})
-        </div>
-
-        {{else}}
         <div class="td td-weapon  star{{weapon?.star}}">
           {{if weapon?.name}}
           <div class="item-banner star{{weapon.star}}">
@@ -152,7 +130,6 @@
             {{/if}}
           </div>
         </div>
-        {{/if}}
       </div>
       {{/each}}
     </div>

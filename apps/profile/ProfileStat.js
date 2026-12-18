@@ -1,6 +1,5 @@
 import { Common, Cfg } from '#miao'
 import { MysApi, Player, Character } from '#miao.models'
-import moment from '../../components/Moment.js'
 import lodash from 'lodash'
 import fetch from 'node-fetch'
 import * as cheerio from 'cheerio'
@@ -19,6 +18,11 @@ const ProfileStat = {
     return ProfileStat.render(e, 'avatar')
   },
 
+  /**
+   * 刷新角色天赋或行迹并提示查看练度统计。
+   * @param {Object} e 消息事件
+   * @returns {Promise<boolean|void>} 无法查询账号时返回 false
+   */
   async refreshTalent (e) {
     let game = /星铁/.test(e.msg) ? 'sr' : 'gs'
     e.isSr = game === 'sr'
@@ -29,7 +33,7 @@ const ProfileStat = {
     let player = Player.create(e, game)
     let refreshCount = await player.refreshTalent('', 2)
     if (refreshCount && !e.isSr) {
-      e.reply(`角色天赋更新成功，共${refreshCount}个角色\n你现在可以通过【#练度统计】【#天赋统计】来查看角色信息了...`)
+      e.reply(`角色天赋更新成功，共${refreshCount}个角色\n请发送【#练度统计】查看角色信息`)
     } else if (e.isSr) {
       e.reply(`角色行迹更新成功，共${refreshCount}个角色\n你现在可以通过【*练度统计】来查看角色信息了...`)
     } else {
@@ -662,10 +666,6 @@ const ProfileStat = {
       return false
     }
 
-    if (/天赋|技能/.test(msg)) {
-      mode = 'talent'
-    }
-
     let mys = await MysApi.init(e)
     if (!mys || !mys.uid) return false
 
@@ -678,7 +678,7 @@ const ProfileStat = {
       detail: 1,
       talent: mode === 'avatar' ? 0 : 1,
       rank: true,
-      materials: mode === 'talent',
+      materials: false,
       retType: 'array',
       sort: true
     })
@@ -774,27 +774,6 @@ const ProfileStat = {
     }
     avatarRet = lodash.filter(avatarRet, filterFunc)
 
-    let now = moment(new Date())
-    if (now.hour() < 4) {
-      now = now.add(-1, 'days')
-    }
-    let week = (now.day() + 6) % 7
-
-    if (mode === 'talent') {
-      let weekRet = /周([1-6]|一|二|三|四|五|六)/.exec(msg)
-      let weekSel = weekRet?.[1]
-      if (/(今日|今天)/.test(msg)) {
-        weekSel = week + 1
-      } else if (/(明天|明日)/.test(msg)) {
-        now = now.add(1, 'days')
-        weekSel = (now.day() + 6) % 7 + 1
-      }
-      let weekFilter = (weekSel * 1) || ('一二三四五六'.split('').indexOf(weekSel) + 1)
-      if (weekFilter && weekFilter !== 7) {
-        avatarRet = lodash.filter(avatarRet, ds => ds?.materials?.talent?.num === ['周一/周四', '周二/周五', '周三/周六'][(weekFilter - 1) % 3])
-      }
-    }
-
     let faceChar = Character.get(player.face) || Character.get(avatarRet[0]?.id)
     let imgs = faceChar.imgs
     let face = {
@@ -824,8 +803,6 @@ const ProfileStat = {
       updateTime: player.getUpdateTime(),
       isSelfCookie: e.isSelfCookie,
       face,
-      mode,
-      week,
       avatars: avatarRet,
       game
     }, { e, scale: 1.4, retType: 'base64' })
