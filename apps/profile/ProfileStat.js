@@ -1,7 +1,6 @@
 import { Common, Cfg, Meta } from '#miao'
 import { MysApi, Player, Character, Material } from '#miao.models'
 import { FILTER_HINT, filterAndSortAvatars, getRegionNames, parseFilters } from './CharacterFilter.js'
-import moment from '../../components/Moment.js'
 import lodash from 'lodash'
 import fetch from 'node-fetch'
 import * as cheerio from 'cheerio'
@@ -669,6 +668,7 @@ const ProfileStat = {
       return false
     }
 
+    let customFilters = null
     if (mode === 'stat' && !isRole) {
       if (e.isSr) {
         if (/^(?:#星铁|\*)(?:面板|喵喵)?练度统计\s+/.test(rawMsg) && !/^(?:#星铁|\*)(?:面板|喵喵)?练度统计\s+[0-9\s]+$/.test(rawMsg)) {
@@ -848,7 +848,6 @@ const ProfileStat = {
       isSelfCookie: e.isSelfCookie,
       face,
       mode,
-      week,
       filterSummary: customFilters?.hasFilter ? customFilters.summary : '',
       hasArtiFilter: Boolean(customFilters?.hasArtiFilter),
       hasRoleFilter: Boolean(customFilters?.hasRoleFilter),
