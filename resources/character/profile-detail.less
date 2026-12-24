@@ -894,6 +894,56 @@ body {
 .arti-mark-cont {
   display: flex;
 }
+.game-gs .arti-mark-cont {
+  flex-wrap: wrap;
+}
+.arti-rolls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  background: linear-gradient(100deg, rgba(57, 41, 78, 0.85), rgba(21, 20, 32, 0.66));
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ebe4f3;
+  font-size: 14px;
+}
+.arti-rolls div {
+  flex: 1;
+  text-align: center;
+}
+.arti-rolls div:first-child {
+  flex: 0 0 185px;
+  color: #ffe699;
+}
+.arti-rolls div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+.arti-rolls b {
+  font-size: 19px;
+  margin-left: 9px;
+  color: white;
+  vertical-align: -1px;
+}
+.arti-rolls div:first-child b {
+  color: #ffe699;
+  font-size: 23px;
+}
+.arti-piece-rolls {
+  font-size: 12px;
+  margin-top: 3px;
+  color: #dcd6e4;
+}
+.arti-piece-rolls b {
+  color: #ffe699;
+  font-size: 13px;
+}
+.game-gs .artis .weapon {
+  height: 210px;
+}
+.game-gs .artis .weapon .weapon-desc-cont,
+.game-gs .artis .weapon .weapon-desc {
+  height: 120px;
+}
 
 .arti-stat {
   width: 185px;

@@ -227,6 +227,14 @@
           评分为<strong>喵喵版规则</strong>，仅供参考与娱乐。可使用<strong>{{gameHash}}{{data.abbr}}圣遗物</strong>来查看评分详情
         </div>
       </div>
+      {{if game === 'gs'}}
+      <div class="arti-rolls">
+        <div>有效词条<b>{{ad.effectiveRolls}}</b></div>
+        {{each ad.rollGroups group}}
+        <div>{{group[0]}}<b>{{group[1].toFixed(1)}}</b></div>
+        {{/each}}
+      </div>
+      {{/if}}
     </div>
 
     <div class="artis">
@@ -265,6 +273,9 @@
         <div class="head">
           <strong>{{ds.abbr || ds.name}}</strong>
           <span class="mark mark-{{ds.markClass}}"><span>{{ds.mark}}分</span> - {{ds.markClass}}</span>
+          {{if game === 'gs'}}
+          <div class="arti-piece-rolls">有效 <b>{{ds.effectiveRolls}}</b> 词条</div>
+          {{/if}}
         </div>
         <ul class="detail attr">
           <li class="arti-main"><span class="title">{{artisKeyTitle[ds.main?.key]}}</span><span class="val">+{{ds.main.value}}</span>

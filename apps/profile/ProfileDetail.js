@@ -122,6 +122,14 @@ let ProfileDetail = {
     return true
   },
 
+  /**
+   * 渲染角色面板、伤害或武器详情。
+   * @param {object} e 消息事件
+   * @param {object} char 角色信息
+   * @param {string} mode 展示模式
+   * @param {object} params 伤害计算参数
+   * @returns {Promise<*>} 面板渲染或消息处理结果
+   */
   async render (e, char, mode = 'profile', params = {}) {
     let selfUser = await MysApi.initUser(e)
 
@@ -189,6 +197,29 @@ let ProfileDetail = {
     }
 
     let artisDetail = profile.getArtisMark()
+    if (isGs && mode === 'profile') {
+      const titles = {
+        cpct: '双暴', cdmg: '双暴', mastery: '精通', recharge: '充能',
+        atk: '攻击', atkPlus: '攻击', hp: '生命', hpPlus: '生命', def: '防御', defPlus: '防御'
+      }
+      const rolls = {}
+      let total = 0
+      // 满权重的最高档副词条为 100 分，平均档为最高档的 85%。
+      for (const piece of Object.values(artisDetail.artis || {})) {
+        let count = 0
+        for (const sub of piece.attrs || []) {
+          if (!(sub._mark > 0)) continue
+          const title = titles[sub.key] || sub.key
+          const value = sub._mark / 85
+          rolls[title] = (rolls[title] || 0) + value
+          count += value
+        }
+        piece.effectiveRolls = count.toFixed(1)
+        total += count
+      }
+      artisDetail.effectiveRolls = total.toFixed(1)
+      artisDetail.rollGroups = lodash.orderBy(Object.entries(rolls), [1], ['desc'])
+    }
     // 处理一下allAttr，确保都有9个内容，以获得比较好展示效果
     let allAttr = profile.artis.getAllAttr() || []
     allAttr = lodash.slice(allAttr, 0, 9)
