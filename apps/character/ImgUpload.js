@@ -171,7 +171,7 @@ async function isAllowedToUploadCharacterImage (e) {
     return true
   }
   if (e.isPrivate) {
-    e.reply(`只有主人才能${sendMsg}...`)
+    await e.replyMasterDenied?.()
     return false
   }
   let groupId = e.group_id
@@ -181,7 +181,7 @@ async function isAllowedToUploadCharacterImage (e) {
   const addLimit = e.groupConfig?.imgAddLimit || 2
   const isAdmin = ['owner', 'admin'].includes(e.sender.role)
   if (addLimit === 2) {
-    e.reply(`只有主人才能${sendMsg}...`)
+    await e.replyMasterDenied?.()
     return false
   }
   if (addLimit === 1 && !isAdmin) {

@@ -51,8 +51,7 @@ const plusPath = `${resPath}/miao-res-plus/`
 
 const checkAuth = async function (e) {
   if (!e.isMaster) {
-    e.reply(`只有主人才能命令喵喵哦~
-    (*/ω＼*)`)
+    await e.replyMasterDenied?.()
     return false
   }
   return true

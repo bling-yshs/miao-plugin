@@ -98,7 +98,7 @@ export async function resetRank(e) {
     return true
   }
   if (!e.isMaster) {
-    e.reply('只有管理员可重置排名')
+    await e.replyMasterDenied?.()
     return true
   }
   let game = e.isSr ? 'sr' : 'gs'
